@@ -1,3 +1,4 @@
+# Cyberstorm007 | github.com/Cyberstorm007
 """Six offline tools for checking operational data."""
 import argparse
 import csv
