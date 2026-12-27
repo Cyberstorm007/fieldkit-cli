@@ -1,0 +1,5 @@
+task,needs
+collect,
+lint,
+check,collect
+publish,lint check

@@ -1,0 +1,5 @@
+ref,currency,debit,credit
+A,INR,90.20,0
+A,INR,0,90.10
+B,USD,5,0
+B,USD,0,5

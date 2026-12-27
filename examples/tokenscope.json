@@ -1,0 +1,14 @@
+[
+  {
+    "asset": "demo",
+    "chain": "solana",
+    "conflicts": 1,
+    "latest_prices": [
+      "2",
+      "3"
+    ],
+    "out_of_order": 1,
+    "repeated": 1,
+    "samples": 3
+  }
+]
