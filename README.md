@@ -1,6 +1,6 @@
 # FieldKit CLI
 
-Six offline CSV tools for people who work with operational exports. Run one command at a time. Each returns JSON on standard output and leaves the input unchanged.
+Seven offline CSV tools for people who work with operational exports. Run one command at a time. Each returns JSON on standard output and leaves the input unchanged.
 
 ## First run
 
@@ -26,3 +26,8 @@ The coordinator groups independent tasks together. In the example, collect and l
 Match the example headers. Use UTF-8 comma-separated files, ISO 8601 timestamps with timezone offsets, and nonnegative decimal amounts. Use one price unit per asset and a positive limit per device. Blank fields other than needs are rejected. Invalid input exits with code 2. Valid data with findings exits with code 0. Use modest files as some tools keep all samples in memory.
 
 Run `python3 -m unittest -v` before contributing. See [contributing](CONTRIBUTING.md). MIT license.
+
+
+## Cumulative meter readings
+
+Run `python3 fieldkit.py counters examples/counters.csv`. The command groups by device, sorts by time and sums nonnegative differences. It flags decreases and skips these intervals because the reset time or rollover limit is unknown. Devices with one observation require review. Duplicate timestamps for a device are rejected. The observed increase is not a billing total.

@@ -55,3 +55,13 @@ class Tools(unittest.TestCase):
         ]:
             with self.subTest(name=name, data=data), self.assertRaises(ValueError):
                 run(name, io.StringIO(data))
+
+
+class AdditionalCoverage(unittest.TestCase):
+    def test_counter(self):
+        self.assertEqual(example("counters")["meter1"], dict(samples=4, observed_increase="7",
+                         decreasing_intervals=1, review=True))
+
+    def test_duplicate(self):
+        with self.assertRaises(ValueError):
+            run("counters", io.StringIO("device,time,reading\n" + "A,2026-01-01T00:00Z,1\n"*2))

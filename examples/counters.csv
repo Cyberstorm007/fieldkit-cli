@@ -1,0 +1,5 @@
+device,time,reading
+meter1,2026-01-01T00:00Z,10
+meter1,2026-01-01T02:00Z,1
+meter1,2026-01-01T01:00Z,15
+meter1,2026-01-01T03:00Z,3

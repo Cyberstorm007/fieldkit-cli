@@ -1,5 +1,5 @@
 # Cyberstorm007 | github.com/Cyberstorm007
-"""Six offline tools for checking operational data."""
+"""Seven offline tools for checking operational data."""
 import argparse
 import csv
 import json
@@ -132,7 +132,29 @@ def gaps(rows):
     return result
 
 
-TOOLS = {f.__name__: f for f in (tokenscope, coordinator, contacts, ledger, shifts, gaps)}
+def counters(rows):
+    """Reconcile cumulative meter readings with explicit reset uncertainty."""
+    devices = defaultdict(list)
+    for row in rows:
+        devices[row["device"]].append((instant(row["time"]), number(row["reading"])))
+    report = {}
+    for device, samples in sorted(devices.items()):
+        samples.sort()
+        total, decreases = Decimal(0), 0
+        for (t0, a), (t1, b) in zip(samples, samples[1:]):
+            if t0 == t1:
+                raise ValueError("duplicate device timestamp")
+            if b < a:
+                decreases += 1
+            else:
+                total += b - a
+        report[device] = dict(samples=len(samples), observed_increase=str(total),
+                              decreasing_intervals=decreases,
+                              review=bool(decreases or len(samples) < 2))
+    return report
+
+
+TOOLS = {f.__name__: f for f in (tokenscope, coordinator, contacts, ledger, shifts, gaps, counters)}
 
 
 def run(name, stream):

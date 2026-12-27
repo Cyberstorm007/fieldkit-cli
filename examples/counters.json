@@ -1,0 +1,8 @@
+{
+  "meter1": {
+    "decreasing_intervals": 1,
+    "observed_increase": "7",
+    "review": true,
+    "samples": 4
+  }
+}
